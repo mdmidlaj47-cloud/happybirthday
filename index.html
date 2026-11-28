@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy birthday ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/media/35bbaceb2b42e9daea562ec022646bde.png" type="image/png">
+</head>
+<body>
+
+  <!-- =========================================================================
+       PERMANENT FLOATING NAVIGATION & MUSIC PILL (Active in Scrapbook)
+       ========================================================================= -->
+  <div id="floating-nav-bar">
+    <button id="back-to-cover-btn" class="nav-pill-btn" type="button">
+      <span>💌</span>
+      <span>Cover</span>
+    </button>
+
+    <button id="music-toggle-btn" class="nav-pill-btn" type="button">
+      <div class="music-equalizer">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span id="music-title">Play Music</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       PAGE 1: COVER SCREEN (Interactive Envelope & Card Front Page)
+       ========================================================================= -->
+  <section id="cover-screen" class="screen">
+    <!-- Floating background particles -->
+    <div id="cover-particles"></div>
+
+    <!-- Canvas Wrapper (Fixed 796px scaled responsively) -->
+    <div id="cover-wrapper" class="cover-wrapper">
+
+      <!-- Recreated Pixel-Perfect Interactive Elements -->
+      <div id="cover-group" class="cover-group">
+        
+        <!-- Open Cream Envelope Back -->
+        <img class="cover-envelope" 
+             src="assets/media/7a6cc6c8b1774a7bdd4de327deb1d8e4.png" 
+             onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/7a6cc6c8b1774a7bdd4de327deb1d8e4.png'" 
+             alt="Envelope">
+
+        <!-- Textured Card Inside Envelope (Sliding Element) -->
+        <div id="cover-card-container" class="cover-card-container">
+          <img class="cover-card-bg" 
+               src="assets/media/9ecbacb542df9d5e4083bd8b64243895.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/9ecbacb542df9d5e4083bd8b64243895.png'" 
+               alt="Card">
+          <div class="cover-card-text">
+            <span class="word-happy">Happy</span>
+            <span class="word-birthday">Birthday</span>
+          </div>
+        </div>
+
+        <!-- Envelope Front Flap -->
+        <img class="cover-envelope-flap" 
+             src="assets/media/cb8830f7e0107e1d5048332ba94cd60a.png" 
+             onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/cb8830f7e0107e1d5048332ba94cd60a.png'" 
+             alt="Envelope Flap">
+
+        <!-- White Canon Camera -->
+        <img class="cover-camera" 
+             src="assets/media/94bf35e163d58907ec6d8ecd923ffddf.png" 
+             onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/94bf35e163d58907ec6d8ecd923ffddf.png'" 
+             alt="Canon G7X">
+
+        <!-- Red String Bow on Camera -->
+        <img class="cover-camera-bow" 
+             src="assets/media/74993871601702c518b93cd14e252ab1.png" 
+             onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/74993871601702c518b93cd14e252ab1.png'" 
+             alt="Bow">
+
+        <!-- Rose & Eucalyptus Bouquet -->
+        <img class="cover-bouquet" 
+             src="assets/media/d133dc4292b117ff91e22ed638810781.png" 
+             onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/d133dc4292b117ff91e22ed638810781.png'" 
+             alt="Bouquet">
+
+        <!-- Checkered Heart Sticker -->
+        <img class="cover-checkered-heart" 
+             src="assets/media/35bbaceb2b42e9daea562ec022646bde.png" 
+             onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/35bbaceb2b42e9daea562ec022646bde.png'" 
+             alt="Checkered Heart">
+
+        <!-- Three Tiny Red Hearts on Envelope -->
+        <svg class="cover-tiny-hearts" viewBox="0 0 50 50">
+          <path d="M12 5 C8 1, 2 4, 2 9 C2 14, 12 21, 12 21 C12 21, 22 14, 22 9 C22 4, 16 1, 12 5 Z" fill="#b92b34" transform="scale(0.55) translate(4, 20) rotate(-15)"/>
+          <path d="M12 5 C8 1, 2 4, 2 9 C2 14, 12 21, 12 21 C12 21, 22 14, 22 9 C22 4, 16 1, 12 5 Z" fill="#b92b34" transform="scale(0.48) translate(36, 32) rotate(10)"/>
+          <path d="M12 5 C8 1, 2 4, 2 9 C2 14, 12 21, 12 21 C12 21, 22 14, 22 9 C22 4, 16 1, 12 5 Z" fill="#b92b34" transform="scale(0.40) translate(46, 12) rotate(-5)"/>
+        </svg>
+
+        <!-- "click me!" Button -->
+        <div class="cover-click-me">
+          <span>click me!</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 2: CONTENT SCREEN (3-Section Scrapbook & Music Player)
+       ========================================================================= -->
+  <section id="content-screen" class="screen hidden">
+    
+    <!-- Responsive Scaler Container for 3 Sections -->
+    <div id="content-wrapper" style="width: 100%; display: flex; justify-content: center;">
+      <div id="content-scaler" class="canvas-scaler">
+
+        <!-- ===================================================================
+             SECTION 1: OPEN 3-RING BINDER SPREAD (796 x 716.68px)
+             =================================================================== -->
+        <div id="sec-binder" class="canvas-page">
+          <!-- Open 3-ring binder notebook spread background -->
+          <img class="sec1-binder-bg" 
+               src="assets/media/62e8a325b52c3042b703b7637968dba8.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/62e8a325b52c3042b703b7637968dba8.png'" 
+               alt="Notebook">
+
+          <!-- Left Page: Starry Night Card with "Happy birthday!" and Cupcake Sticker -->
+          <div class="sec1-starry-card">
+            <img class="sec1-starry-img" 
+                 src="assets/photos/starry_sky.jpg" 
+                 alt="Starry Sky">
+            <div class="sec1-starry-text">Happy birthday!</div>
+            <img class="sec1-cupcake" 
+                 src="assets/media/eda886231e989b9e7559109c0f2b2a43.png" 
+                 onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/eda886231e989b9e7559109c0f2b2a43.png'" 
+                 alt="Cupcake">
+          </div>
+
+          <!-- Right Page: Striped Backdrop, Kissing Polaroid, Stickers -->
+          <img class="sec1-stripes" 
+               src="assets/media/c69a7b41946d0bcd530bd74fbd5500bd.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/c69a7b41946d0bcd530bd74fbd5500bd.png'" 
+               alt="Stripes">
+
+          <div class="sec1-polaroid-kiss photo-slot-clickable" data-photo-slot="1" style="position: absolute; left: 479.15px; top: 233.34px; width: 213.52px; height: 248.05px; transform: rotate(5.86deg); z-index: 3;">
+            <img id="img-slot-1" style="width: 100%; height: 100%; object-fit: contain;" 
+                 src="assets/photos/photo1.png" 
+                 alt="Photo 1 - Couple Kissing">
+          </div>
+
+          <img class="sec1-checkered-heart scroll-top-trigger" 
+               src="assets/media/35bbaceb2b42e9daea562ec022646bde.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/35bbaceb2b42e9daea562ec022646bde.png'" 
+               title="Back to top" 
+               alt="Checkered Heart">
+
+          <img class="sec1-fav-person" 
+               src="assets/media/a5eb33132b348ae60644d4a206746aa6.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/a5eb33132b348ae60644d4a206746aa6.png'" 
+               alt="Favorite Person">
+
+          <img class="sec1-silver-stars" 
+               src="assets/media/02e2187247bb6358000641373bd61b26.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/02e2187247bb6358000641373bd61b26.png'" 
+               alt="Stars">
+
+          <div class="sec1-love-you">I love you!</div>
+        </div>
+
+        <!-- ===================================================================
+             SECTION 1.25 (NEW): SPOTLIGHT SOLO PHOTO PAGE (796 x 670px)
+             =================================================================== -->
+        <div id="sec-spotlight" class="canvas-page">
+          <!-- Heart Symbol Header Only -->
+          <div class="spotlight-header">
+            <div class="spotlight-heart-symbol">♡</div>
+          </div>
+
+          <!-- Polaroid Card -->
+          <div class="spotlight-card photo-slot-clickable" data-photo-slot="spotlight" title="Click to change photo">
+            <div class="spotlight-washi-tape"></div>
+            <div class="spotlight-photo-frame">
+              <img id="img-slot-spotlight" src="assets/photos/spotlight.png?v=1" alt="Spotlight Photo">
+            </div>
+            <div class="spotlight-caption">handsome as ever ♡</div>
+          </div>
+
+          <!-- Floating Sparkles & Heart Accents -->
+          <img class="spotlight-star" 
+               src="assets/media/02e2187247bb6358000641373bd61b26.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/02e2187247bb6358000641373bd61b26.png'" 
+               alt="Sparkle">
+
+          <img class="spotlight-heart" 
+               src="assets/media/35bbaceb2b42e9daea562ec022646bde.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/35bbaceb2b42e9daea562ec022646bde.png'" 
+               alt="Checkered Heart">
+        </div>
+
+        <!-- ===================================================================
+             SECTION 1.5 (NEW): ELEGANT MOMENTS GALLERY PAGE (796 x 640px)
+             =================================================================== -->
+        <div id="sec-moments" class="canvas-page">
+          <!-- Elegant Header -->
+          <div class="moments-header">
+            <h2 class="moments-title">Our Favorite Moments ♡</h2>
+          </div>
+
+          <!-- Left Polaroid Card -->
+          <div class="moments-card moments-card-left photo-slot-clickable" data-photo-slot="gallery-1" title="Click to change photo">
+            <div class="washi-tape washi-tape-left"></div>
+            <div class="moments-photo-frame">
+              <img id="img-slot-gallery-1" src="assets/photos/moment1.png?v=3" alt="Moment 1">
+            </div>
+            <div class="moments-caption">together is my favorite place</div>
+          </div>
+
+          <!-- Gold Sparkling Star Accent between cards -->
+          <img class="moments-sparkle" 
+               src="assets/media/02e2187247bb6358000641373bd61b26.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/02e2187247bb6358000641373bd61b26.png'" 
+               alt="Sparkle">
+
+          <!-- Right Polaroid Card -->
+          <div class="moments-card moments-card-right photo-slot-clickable" data-photo-slot="gallery-2" title="Click to change photo">
+            <div class="washi-tape washi-tape-right"></div>
+            <div class="moments-photo-frame">
+              <img id="img-slot-gallery-2" src="assets/photos/moment2.png?v=3" alt="Moment 2">
+            </div>
+            <div class="moments-caption">pure happiness with you ♡</div>
+          </div>
+
+          <!-- Red Glitter Star Accent -->
+          <img class="moments-glitter-star" 
+               src="assets/media/4d2d2bd9771c41aa666d12268f831212.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/4d2d2bd9771c41aa666d12268f831212.png'" 
+               alt="Glitter Star">
+        </div>
+
+        <!-- ===================================================================
+             SECTION 2: LETTER & ENVELOPE (796 x 890px)
+             =================================================================== -->
+        <div id="sec-letter" class="canvas-page">
+          <!-- Top Envelope Behind Photo -->
+          <img class="sec2-envelope" 
+               src="assets/media/e27c13f513d663aad197d112aa965320.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/e27c13f513d663aad197d112aa965320.png'" 
+               alt="Envelope">
+
+          <!-- Heart line doodle on envelope -->
+          <svg class="sec2-heart-doodle" viewBox="0 0 50 40">
+            <path d="M25 35 C10 24 2 17 2 9 C2 4 6 1 12 1 C17 1 22 4 25 8 C28 4 33 1 38 1 C44 1 48 4 48 9 C48 17 40 24 25 35 Z" 
+                  fill="none" stroke="#FAF4E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <!-- Couple hugging in front of fireplace (Photo 2) -->
+          <div class="sec2-couple-fireplace photo-slot-clickable" data-photo-slot="2" style="position: absolute; left: 73.14px; top: 172.49px; width: 254.94px; height: 181.48px; z-index: 2;">
+            <div class="sec2-photo2-inner" style="position: absolute; left: 7.75%; top: 9.14%; width: 84.375%; height: 81.55%; overflow: hidden; border-radius: 3px;">
+              <img id="img-slot-2" style="width: 100%; height: 100%; object-fit: cover;" 
+                   src="assets/photos/photo2_raw.png" 
+                   alt="Photo 2 - Fireplace Couple">
+            </div>
+            <img class="sec2-photo2-frame" src="assets/media/photo2_striped_frame.png" 
+                 style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;" 
+                 alt="Striped Decorative Frame">
+          </div>
+
+          <!-- Paragraph 1 -->
+          <p class="sec2-paragraph-1">
+            And as Harry would say, “Just let me adore you.”
+          </p>
+
+          <!-- Paragraph 2 -->
+          <p class="sec2-paragraph-2">
+            Every picture here holds a little piece of us. Some remind me of places we've been, some of things we've laughed about, and some of moments I wish I could relive. I don't know what my favourite memory of us will be years from now, but I know there are so many more waiting to happen. And honestly, I wouldn't want it any other way. <img src="assets/media/white_outline_heart.png" alt="heart" class="sec2-white-heart-icon">
+          </p>
+
+          <!-- Couple photo with tape corners (Photo 3) -->
+          <div class="sec2-taped-photo photo-slot-clickable" data-photo-slot="3" style="position: absolute; left: 201.88px; top: 604.43px; width: 337.31px; height: 243.86px; z-index: 2;">
+            <img id="img-slot-3" style="width: 100%; height: 100%; object-fit: contain;" 
+                 src="assets/photos/photo3.png" 
+                 alt="Photo 3 - Taped Photo">
+          </div>
+
+          <!-- Red glitter star -->
+          <img class="sec2-glitter-star" 
+               src="assets/media/4d2d2bd9771c41aa666d12268f831212.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/4d2d2bd9771c41aa666d12268f831212.png'" 
+               alt="Glitter Star">
+        </div>
+
+        <!-- ===================================================================
+             SECTION 3: SPLIT-REVEAL SECRET MEMORY CARD (796 x 620px)
+             =================================================================== -->
+        <div id="sec-split-reveal" class="canvas-page">
+          <!-- Title above the card -->
+          <h2 class="reveal-heading">Tap to reveal our wish ♡</h2>
+
+          <!-- Interactive Split Reveal Card -->
+          <div class="split-card-wrapper" id="split-reveal-card" title="Click to open / close">
+            <!-- Bottom Inside Photo (Revealed) -->
+            <div class="split-bottom">
+              <img id="reveal-bottom-img" src="assets/photos/reveal_inside.png?v=3" alt="Inside Revealed Photo">
+            </div>
+
+            <!-- Top Split Doors (Cover Photo) -->
+            <div class="split-top">
+              <div class="split-door split-door-left">
+                <img id="reveal-top-left-img" class="split-door-img" src="assets/photos/reveal_cover.png?v=3" alt="Cover Photo Left">
+              </div>
+              <div class="split-door split-door-right">
+                <img id="reveal-top-right-img" class="split-door-img" src="assets/photos/reveal_cover.png?v=3" alt="Cover Photo Right">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             SECTION 4: 35MM KODAK FILMSTRIP (796 x 360px)
+             =================================================================== -->
+        <div id="sec-filmstrip" class="canvas-page">
+          <!-- 35mm Kodak Filmstrip Container -->
+          <div class="sec2-filmstrip-container">
+            <!-- Authentic Kodak TX 5063 Film Frame Background -->
+            <img class="sec2-filmstrip-frame" 
+                 src="assets/media/filmstrip_horizontal_270.png" 
+                 alt="Kodak Filmstrip">
+
+            <!-- 5 Square Photos on top of filmstrip frames (Photos 4, 5, 6, 7, 8) -->
+            <div class="sec2-film-photo sec2-photo-1 photo-slot-clickable" data-photo-slot="4">
+              <img id="img-slot-4" style="width: 100%; height: 100%; object-fit: cover;" src="assets/photos/photo4.png?v=2" alt="Photo 4">
+            </div>
+            <div class="sec2-film-photo sec2-photo-2 photo-slot-clickable" data-photo-slot="5">
+              <img id="img-slot-5" style="width: 100%; height: 100%; object-fit: cover;" src="assets/photos/photo5.png" alt="Photo 5">
+            </div>
+            <div class="sec2-film-photo sec2-photo-3 photo-slot-clickable" data-photo-slot="6">
+              <img id="img-slot-6" style="width: 100%; height: 100%; object-fit: cover;" src="assets/photos/photo6.png" alt="Photo 6">
+            </div>
+            <div class="sec2-film-photo sec2-photo-4 photo-slot-clickable" data-photo-slot="7">
+              <img id="img-slot-7" style="width: 100%; height: 100%; object-fit: cover;" src="assets/photos/photo7.png?v=2" alt="Photo 7">
+            </div>
+            <div class="sec2-film-photo sec2-photo-5 photo-slot-clickable" data-photo-slot="8">
+              <img id="img-slot-8" style="width: 100%; height: 100%; object-fit: cover;" src="assets/photos/photo8.png" alt="Photo 8">
+            </div>
+          </div>
+
+          <!-- White hand-drawn ribbon bow -->
+          <svg class="sec2-white-bow" viewBox="0 0 100 110">
+            <path d="M48 42 C30 25 10 32 15 50 C20 62 42 55 48 48 Z" fill="none" stroke="#FAF4E9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M52 42 C70 25 90 32 85 50 C80 62 58 55 52 48 Z" fill="none" stroke="#FAF4E9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="50" cy="45" r="5" fill="#FAF4E9"/>
+            <path d="M46 50 C38 68 25 85 18 100" fill="none" stroke="#FAF4E9" stroke-width="4" stroke-linecap="round"/>
+            <path d="M54 50 C62 68 75 85 82 100" fill="none" stroke="#FAF4E9" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Gold star sticker -->
+          <img class="sec2-gold-star" 
+               src="assets/media/849655dd7954b19597ae0c2e75cd31ff.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/849655dd7954b19597ae0c2e75cd31ff.png'" 
+               alt="Gold Star">
+        </div>
+
+        <!-- ===================================================================
+             SECTION 3: POSTAGE STAMP CARD, POLAROID & CASSETTE (796 x 587.40px)
+             =================================================================== -->
+        <div id="sec-cassette" class="canvas-page">
+          <!-- Postage Stamp Edge Card -->
+          <img class="sec3-stamp-card" 
+               src="assets/media/4f5f5e4697e65127fbeda0ff675573d4.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/4f5f5e4697e65127fbeda0ff675573d4.png'" 
+               alt="Postage Card">
+
+          <!-- Closing Letter Text -->
+          <p class="sec3-letter-text">
+            The first of so many pictures of you two.<br><br>
+            Just Dada and his little SKY<br><br>
+            I love watching this🌙
+          </p>
+
+          <!-- Red ribbon bow on stamp -->
+          <img class="sec3-ribbon-bow" 
+               src="assets/media/86bdf2cb909c89e8345ffea021428706.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/86bdf2cb909c89e8345ffea021428706.png'" 
+               alt="Ribbon Bow">
+
+          <!-- 3 Gold Stars on Stamp -->
+          <img class="sec3-star-1" src="assets/media/849655dd7954b19597ae0c2e75cd31ff.png" onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/849655dd7954b19597ae0c2e75cd31ff.png'" alt="Star">
+          <img class="sec3-star-2" src="assets/media/849655dd7954b19597ae0c2e75cd31ff.png" onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/849655dd7954b19597ae0c2e75cd31ff.png'" alt="Star">
+          <img class="sec3-star-3" src="assets/media/849655dd7954b19597ae0c2e75cd31ff.png" onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/849655dd7954b19597ae0c2e75cd31ff.png'" alt="Star">
+
+          <!-- Teddy bears with hearts (Cleanly cropped) -->
+          <img class="sec3-teddy-bears" 
+               src="assets/media/cropped_teddy_bears.png" 
+               alt="Teddy Bears">
+
+          <!-- Dada and his little SKY (Photo 9) -->
+          <div class="sec3-polaroid photo-slot-clickable" data-photo-slot="9" style="position: absolute; left: 492.60px; top: 189.41px; width: 238.64px; height: 277.23px; transform: rotate(10.46deg); z-index: 3;">
+            <img id="img-slot-9" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;" 
+                 src="assets/photos/photo9.png?v=5" 
+                 alt="Photo 9 - Dada and his little SKY">
+          </div>
+
+          <!-- Checkered heart sticker on Polaroid -->
+          <img class="sec3-checkered-heart scroll-top-trigger" 
+               src="assets/media/35bbaceb2b42e9daea562ec022646bde.png" 
+               onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/35bbaceb2b42e9daea562ec022646bde.png'" 
+               title="Back to top" 
+               alt="Checkered Heart">
+
+          <!-- Cassette Tape Container & "click me!" -->
+          <div id="sec3-cassette-wrap" class="sec3-cassette-wrap" title="Click to play / pause music">
+            <img class="sec3-cassette-img" 
+                 src="assets/media/c27b2757c404218d1bdb9d01ae058d0e.png" 
+                 onerror="this.src='https://littlelovenote.my.canva.site/_assets/media/c27b2757c404218d1bdb9d01ae058d0e.png'" 
+                 alt="Cassette Tape">
+          </div>
+
+          <div class="sec3-click-me">click me!</div>
+
+          <!-- Music Notes Sticker (Cleanly cropped) -->
+          <img class="sec3-music-notes" 
+               src="assets/media/cropped_music_notes.png" 
+               alt="Music Notes">
+
+          <!-- YouTube Player for Harry Styles - Adore You -->
+          <div class="yt-player-container">
+            <iframe id="yt-player-frame" 
+                    src="https://www.youtube-nocookie.com/embed/sElE_BfQ67s?enablejsapi=1&playsinline=1" 
+                    title="Harry Styles - Adore You" 
+                    allow="autoplay; encrypted-media"></iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Hidden file input for photo replacement -->
+  <input type="file" id="photo-file-input" accept="image/*" style="display: none;">
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+
+</body>
+</html>
