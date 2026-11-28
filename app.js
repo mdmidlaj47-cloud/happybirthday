@@ -26,7 +26,7 @@
   const musicTitleText = document.getElementById('music-title');
   const backToCoverBtn = document.getElementById('back-to-cover-btn');
   const cassetteWrap = document.getElementById('sec3-cassette-wrap');
-  const ytIframe = document.getElementById('yt-player-frame');
+  const bgAudio = document.getElementById('bg-audio');
 
   let isPlaying = false;
   let audioCtx = null;
@@ -237,7 +237,7 @@
     if (playing) {
       if (btn) btn.classList.add('playing');
       if (cassette) cassette.classList.add('playing');
-      if (musicTitleText) musicTitleText.textContent = 'Adore You ♪';
+      if (musicTitleText) musicTitleText.textContent = 'Apocalypse ♪';
     } else {
       if (btn) btn.classList.remove('playing');
       if (cassette) cassette.classList.remove('playing');
@@ -255,27 +255,17 @@
 
   function playSong() {
     setMusicState(true);
-    if (ytIframe && ytIframe.contentWindow) {
-      try {
-        ytIframe.contentWindow.postMessage(JSON.stringify({
-          event: 'command',
-          func: 'playVideo',
-          args: ''
-        }), '*');
-      } catch (e) {}
+    if (bgAudio) {
+      bgAudio.play().catch(e => {
+        console.log('Audio playback waiting for gesture:', e);
+      });
     }
   }
 
   function pauseSong() {
     setMusicState(false);
-    if (ytIframe && ytIframe.contentWindow) {
-      try {
-        ytIframe.contentWindow.postMessage(JSON.stringify({
-          event: 'command',
-          func: 'pauseVideo',
-          args: ''
-        }), '*');
-      } catch (e) {}
+    if (bgAudio) {
+      bgAudio.pause();
     }
   }
 
